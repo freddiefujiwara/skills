@@ -1,5 +1,7 @@
 from hashlib import sha256
 import importlib.util
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,9 +24,6 @@ class InstallerTest(unittest.TestCase):
         self.root.mkdir()
 
     def test_common_catalog_and_checksum(self):
-        self.assertEqual(len(install.COMMON), 17)
-        self.assertIn("local-song-reel", install.COMMON)
-        self.assertNotIn("tiktok-script", install.COMMON)
         path = self.work / "pack.zip"
         with ZipFile(path, "w") as archive:
             archive.writestr("sample/SKILL.md", SKILL)
@@ -36,6 +35,17 @@ class InstallerTest(unittest.TestCase):
         install.unpack(path, self.root, {"sample"}, sha256(path.read_bytes()).hexdigest())
         self.assertEqual([p.name for p in self.root.iterdir()], ["sample"])
         self.assertIn("Example Author", (self.root / "sample" / "ATTRIBUTION.md").read_text())
+
+    def test_readme_and_cli_follow_catalog(self):
+        skills = install.load_catalog()["skills"]
+        readme = (install.ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(install.render_readme(readme, skills), readme)
+        changed = [*skills, {"name": "sample", "summary": "Sample", "upstream": "https://github.com/example/sample"}]
+        generated = install.render_readme(readme, changed)
+        self.assertIn("| `sample` | Sample |", generated)
+        self.assertNotEqual(generated, readme)
+        output = subprocess.check_output([sys.executable, str(install.ROOT / "install.py"), "--list"], text=True)
+        self.assertEqual(output.splitlines(), [skill["name"] for skill in skills])
 
     def test_muse_preserves_existing_then_replaces_with_backup(self):
         new = self.root / "sample"

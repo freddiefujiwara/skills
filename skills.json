@@ -1,0 +1,191 @@
+{
+  "pack_base_url": "https://github.com/muse-skill-collection/muse-skills-collection/releases/download/v1.0.0/",
+  "packs": {
+    "design": {
+      "asset": "muse-skills-design-20261122.zip",
+      "sha256": "f0ff2aabadb50f9cc924a39663cadfbd48ab38ec759e1e1f8f04c7d8e9ae96dc"
+    },
+    "knowledge-and-formats": {
+      "asset": "muse-skills-knowledge-and-formats-20261122.zip",
+      "sha256": "6e6d1e1850f251ab030d93907221ef858d9fb540158ddaeb5a8226c41520b9ec"
+    },
+    "art-image-video-audio": {
+      "asset": "muse-skills-art-image-video-audio-20261122.zip",
+      "sha256": "55ef96a0c9e36f5dc7a551b7942bfcf1a4f1d20da85af2402191a3dd6174f3ae"
+    },
+    "data-home-developer-productivity": {
+      "asset": "muse-skills-data-home-developer-productivity-20261122.zip",
+      "sha256": "660773842e3381af88cd0842fdf2bddede9c0844add1b92183dd3144d2cc1895"
+    },
+    "social-media-and-content": {
+      "asset": "muse-skills-social-media-and-content-20261122.zip",
+      "sha256": "5c6976e5e40d2d952b3379f7be4ddb00b30b6c10a8f584870dfbdf6d603d6b14"
+    }
+  },
+  "skills": [
+    {
+      "name": "cn-content-matrix",
+      "summary": "中国語圏のSNS向けに投稿案を媒体ごとに展開",
+      "upstream": "https://github.com/LeoYeAI/openclaw-master-skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "LeoYeAI/openclaw-master-skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "design-review",
+      "summary": "Web画面の見た目とレイアウトをレビュー",
+      "upstream": "https://github.com/jezweb/claude-skills",
+      "source": {
+        "pack": "design",
+        "license": "jezweb/claude-skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "humanizer",
+      "summary": "文章の不自然な言い回しを整える",
+      "upstream": "https://github.com/blader/humanizer",
+      "source": {
+        "pack": "knowledge-and-formats",
+        "license": "blader/humanizer/main/LICENSE"
+      }
+    },
+    {
+      "name": "ig-hook-extractor",
+      "summary": "Instagram投稿の冒頭の型を分析",
+      "upstream": "https://github.com/sergebulaev/instagram-skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "sergebulaev/instagram-skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "ig-profile",
+      "summary": "Instagramプロフィールを見直す",
+      "upstream": "https://github.com/Jakeschincariol/instagram-agent-skill",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "Jakeschincariol/instagram-agent-skill/main/LICENSE"
+      }
+    },
+    {
+      "name": "local-song-reel",
+      "summary": "散歩動画からオリジナル曲と歌詞テロップ付きリールを作る",
+      "upstream": "https://github.com/freddiefujiwara/local-song-reel",
+      "source": {
+        "revision": "freddiefujiwara/local-song-reel/1ed433bd34542ea7f5576175c5c9c9c189f0a832",
+        "files": {
+          "SKILL.md": "SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
+      "name": "social-creative-builder",
+      "summary": "SNSごとに投稿文やカルーセル案を作る",
+      "upstream": "https://github.com/melanyss/seo-geo-claude-skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "melanyss/seo-geo-claude-skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "songwriting-and-ai-music",
+      "summary": "歌詞や音楽生成用のスタイル指定を作る",
+      "upstream": "https://github.com/NousResearch/hermes-agent",
+      "source": {
+        "pack": "art-image-video-audio",
+        "license": "NousResearch/hermes-agent/main/LICENSE"
+      }
+    },
+    {
+      "name": "spreadsheet-model-auditor",
+      "summary": "表計算の数式・参照・集計を点検",
+      "upstream": "https://github.com/OneWave-AI/claude-skills",
+      "source": {
+        "pack": "data-home-developer-productivity",
+        "license": "OneWave-AI/claude-skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "studio-script",
+      "summary": "短尺動画の台本や冒頭案を作る",
+      "upstream": "https://github.com/Melvynx/video-agent-skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "Melvynx/video-agent-skills/main/LICENSE"
+      },
+      "dot_description": "Write short-form video scripts, hooks, timing, and visual notes for YouTube Shorts, TikTok, and Instagram Reels, or research high-performing videos."
+    },
+    {
+      "name": "threads-growth",
+      "summary": "Threadsの投稿や運用方針を考える",
+      "upstream": "https://github.com/social-media-skills/skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "social-media-skills/skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "thumbnail-design",
+      "summary": "サムネイルの構図・文言・比較案を作る",
+      "upstream": "https://github.com/social-media-skills/skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "social-media-skills/skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "tiktok-photo-mode",
+      "summary": "TikTokの複数画像投稿を構成",
+      "upstream": "https://github.com/social-media-skills/skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "social-media-skills/skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "viral-reverse-engineering",
+      "summary": "反応の大きい投稿を分解し、要因を分析",
+      "upstream": "https://github.com/social-media-skills/skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "social-media-skills/skills/main/LICENSE"
+      }
+    },
+    {
+      "name": "writing-plans",
+      "summary": "仕様を実装手順とテストに分解",
+      "upstream": "https://github.com/obra/superpowers",
+      "source": {
+        "revision": "obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7",
+        "files": {
+          "SKILL.md": "skills/writing-plans/SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
+      "name": "x-post-reader",
+      "summary": "Xの公開投稿やスレッドを読む",
+      "upstream": "https://github.com/escape9th/x-post-reader",
+      "source": {
+        "revision": "escape9th/x-post-reader/ff67d14ada6bc906640520a9d5de93a2c8cc18d8",
+        "files": {
+          "SKILL.md": "SKILL.md",
+          "LICENSE": "LICENSE",
+          "scripts/xpost.py": "scripts/xpost.py"
+        }
+      }
+    },
+    {
+      "name": "yt-hook-scripter",
+      "summary": "YouTube動画の話し出しを考える",
+      "upstream": "https://github.com/sergebulaev/youtube-skills",
+      "source": {
+        "pack": "social-media-and-content",
+        "license": "sergebulaev/youtube-skills/main/LICENSE"
+      }
+    }
+  ]
+}
