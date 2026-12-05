@@ -18,8 +18,32 @@ dotfiles と同じ考え方で管理しています。このリポジトリ自�
 - **Muse**: 同名のスキルは既定で残します。入れ直す場合は ./install.sh --target muse --replace。以前のスキルは導入先の外にバックアップします。導入先は SKILLS_DIR で指定できます。
 - **Dot**: 生成したZIPをDotとの会話に添付し、「このZIP内のスキルをインストールしてください」と依頼します。シェルからDotのアカウントへ直接インストールするものではありません。同名スキルがすでにある場合は、更新するか明示してください。ZIP名は DOT_SKILLS_ZIP で指定できます。既存のZIPは上書きしません。
 - **前提**: Python 3 と curl。Dot用ZIPの生成には Python 環境に PyYAML が必要です。取得したスキルに含まれるコードは実行しません。
-- 以下の一覧はMuseでの導入履歴です。環境固有の skill-creator と、共通配布の対象外にした agentic-actions-auditor、ai-video-to-shorts-repurposing-engine、tiktok-script、youtube-scripts はこのインストーラーでは追加・置換しません。導入済みのものを削除することもありません。
+- Museでの導入履歴は下記の別セクションに記載しています。環境固有の skill-creator と、共通配布の対象外にした agentic-actions-auditor、ai-video-to-shorts-repurposing-engine、tiktok-script、youtube-scripts はこのインストーラーでは追加・置換しません。導入済みのものを削除することもありません。
 - スキルの取り込みと、アカウント・外部サービスの設定は別です。たとえば曲生成には利用可能なSuno環境が必要です。
+
+## Dotで利用できる公開スキル
+
+2026-12-06確認。Dotで読み込めるカスタムスキルのうち、公開ソースのある17件です。Museとの共通導入対象で、`./install.sh --list` でも確認できます。Dot標準のスキルと非公開のスキルは含めません。外部サービスを使う処理は、利用環境に応じて別途設定が必要です。
+
+| スキル | 用途 | 公開元 |
+|---|---|---|
+| `cn-content-matrix` | 中国語圏のSNS向けに投稿案を媒体ごとに展開 | [LeoYeAI/openclaw-master-skills](https://github.com/LeoYeAI/openclaw-master-skills) |
+| `design-review` | Web画面の見た目とレイアウトをレビュー | [jezweb/claude-skills](https://github.com/jezweb/claude-skills) |
+| `humanizer` | 文章の不自然な言い回しを整える | [blader/humanizer](https://github.com/blader/humanizer) |
+| `ig-hook-extractor` | Instagram投稿の冒頭の型を分析 | [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills) |
+| `ig-profile` | Instagramプロフィールを見直す | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) |
+| `local-song-reel` | 散歩動画からオリジナル曲と歌詞テロップ付きリールを作る | [freddiefujiwara/local-song-reel](https://github.com/freddiefujiwara/local-song-reel) |
+| `social-creative-builder` | SNSごとに投稿文やカルーセル案を作る | [melanyss/seo-geo-claude-skills](https://github.com/melanyss/seo-geo-claude-skills) |
+| `songwriting-and-ai-music` | 歌詞や音楽生成用のスタイル指定を作る | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
+| `spreadsheet-model-auditor` | 表計算の数式・参照・集計を点検 | [OneWave-AI/claude-skills](https://github.com/OneWave-AI/claude-skills) |
+| `studio-script` | 短尺動画の台本や冒頭案を作る | [Melvynx/video-agent-skills](https://github.com/Melvynx/video-agent-skills) |
+| `threads-growth` | Threadsの投稿や運用方針を考える | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
+| `thumbnail-design` | サムネイルの構図・文言・比較案を作る | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
+| `tiktok-photo-mode` | TikTokの複数画像投稿を構成 | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
+| `viral-reverse-engineering` | 反応の大きい投稿を分解し、要因を分析 | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
+| `writing-plans` | 仕様を実装手順とテストに分解 | [obra/superpowers](https://github.com/obra/superpowers) |
+| `x-post-reader` | Xの公開投稿やスレッドを読む | [escape9th/x-post-reader](https://github.com/escape9th/x-post-reader) |
+| `yt-hook-scripter` | YouTube動画の話し出しを考える | [sergebulaev/youtube-skills](https://github.com/sergebulaev/youtube-skills) |
 
 ## Museへの導入履歴
 
