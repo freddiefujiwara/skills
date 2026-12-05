@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from zipfile import ZipFile
+from unittest.mock import patch
 
 import yaml
 
@@ -35,6 +36,45 @@ class InstallerTest(unittest.TestCase):
         install.unpack(path, self.root, {"sample"}, sha256(path.read_bytes()).hexdigest())
         self.assertEqual([p.name for p in self.root.iterdir()], ["sample"])
         self.assertIn("Example Author", (self.root / "sample" / "ATTRIBUTION.md").read_text())
+
+    def test_stage_combines_direct_and_archive_sources_from_test_data(self):
+        asset = "fixture.zip"
+        archive_file = self.work / asset
+        with ZipFile(archive_file, "w") as archive:
+            archive.writestr("packed/SKILL.md", SKILL.replace("sample", "packed"))
+            archive.writestr("ATTRIBUTION.md", "- packed | Example | MIT\n")
+        revision = "example/direct/" + "0" * 40
+        pack_license = "example/packed/main/LICENSE"
+        base_url = "https://github.com/example/catalog/releases/download/v1/"
+        snapshot = archive_file.read_bytes()
+        fixture = {
+            "pack_base_url": base_url,
+            "packs": {"fixture": {"asset": asset, "sha256": sha256(snapshot).hexdigest()}},
+            "skills": [
+                {"name": "packed", "source": {"pack": "fixture", "license": pack_license}},
+                {"name": "direct", "source": {"revision": revision,
+                    "files": {"SKILL.md": "SKILL.md", "LICENSE": "LICENSE"}}},
+            ],
+        }
+        downloads = {
+            base_url + asset: snapshot,
+            install.RAW + pack_license: b"packed license",
+            install.RAW + revision + "/SKILL.md": SKILL.replace("sample", "direct").encode(),
+            install.RAW + revision + "/LICENSE": b"direct license",
+        }
+
+        def fake_fetch(url, dest):
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(downloads[url])
+
+        work = self.work / "work"
+        work.mkdir()
+        with patch.object(install, "fetch", side_effect=fake_fetch) as fetch:
+            root = install.stage(work, fixture)
+        self.assertCountEqual([c.args[0] for c in fetch.call_args_list], downloads.keys())
+        self.assertEqual((root / "packed" / "LICENSE").read_bytes(), b"packed license")
+        self.assertEqual((root / "direct" / "LICENSE").read_bytes(), b"direct license")
+        self.assertTrue((root / "packed" / "ATTRIBUTION.md").is_file())
 
     def test_readme_and_cli_follow_catalog(self):
         skills = install.load_catalog()["skills"]
