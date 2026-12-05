@@ -9,7 +9,7 @@ dotfiles と同じ考え方で管理しています。このリポジトリ自�
 
 ## MuseとDotで共通のスキルを使う
 
-同じ公開スキル17件を、Museにはフォルダとして導入し、Dot向けには取り込み用ZIPとして出力します。対象一覧は ./install.sh --list で確認できます。
+同じ公開スキルを、Museにはフォルダとして導入し、Dot向けには取り込み用ZIPとして出力します。対象一覧は ./install.sh --list で確認できます。
 
     ./install.sh --target muse   # 既定。~/workspace/custom-skills に追加
     ./install.sh --target dot    # dot-skills.zip を生成
@@ -18,13 +18,19 @@ dotfiles と同じ考え方で管理しています。このリポジトリ自�
 - **Muse**: 同名のスキルは既定で残します。入れ直す場合は ./install.sh --target muse --replace。以前のスキルは導入先の外にバックアップします。導入先は SKILLS_DIR で指定できます。
 - **Dot**: 生成したZIPをDotとの会話に添付し、「このZIP内のスキルをインストールしてください」と依頼します。シェルからDotのアカウントへ直接インストールするものではありません。同名スキルがすでにある場合は、更新するか明示してください。ZIP名は DOT_SKILLS_ZIP で指定できます。既存のZIPは上書きしません。
 - **前提**: Python 3 と curl。Dot用ZIPの生成には Python 環境に PyYAML が必要です。取得したスキルに含まれるコードは実行しません。
-- Museでの導入履歴は下記の別セクションに記載しています。環境固有の skill-creator と、共通配布の対象外にした agentic-actions-auditor、ai-video-to-shorts-repurposing-engine、tiktok-script、youtube-scripts はこのインストーラーでは追加・置換しません。導入済みのものを削除することもありません。
+- [Museでの導入履歴](docs/muse-history.md)は過去の記録です。環境固有の skill-creator と、共通配布の対象外にした agentic-actions-auditor、ai-video-to-shorts-repurposing-engine、tiktok-script、youtube-scripts はこのインストーラーでは追加・置換しません。導入済みのものを削除することもありません。
 - スキルの取り込みと、アカウント・外部サービスの設定は別です。たとえば曲生成には利用可能なSuno環境が必要です。
+
+## Claudeで利用する場合
+
+Dot用ZIPを展開すると、各スキルのフォルダに SKILL.md と関連ファイルが入っています。ClaudeのWeb版ではフォルダを1件ずつZIPにし、Customize → Skillsで取り込みます。[公式手順](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+Claude Codeではスキルフォルダを ~/.claude/skills/ に置きます。[公式手順](https://code.claude.com/docs/en/skills)
 
 ## Dotで利用できる公開スキル
 
-2026-12-06確認。Dotで読み込めるカスタムスキルのうち、公開ソースのある17件です。Museとの共通導入対象で、`./install.sh --list` でも確認できます。Dot標準のスキルと非公開のスキルは含めません。外部サービスを使う処理は、利用環境に応じて別途設定が必要です。
+Museとの共通導入対象です。Dot標準・非公開のスキルは含めません。外部サービスの設定は別途必要です。
 
+<!-- BEGIN GENERATED SKILLS -->
 | スキル | 用途 | 公開元 |
 |---|---|---|
 | `cn-content-matrix` | 中国語圏のSNS向けに投稿案を媒体ごとに展開 | [LeoYeAI/openclaw-master-skills](https://github.com/LeoYeAI/openclaw-master-skills) |
@@ -44,47 +50,16 @@ dotfiles と同じ考え方で管理しています。このリポジトリ自�
 | `writing-plans` | 仕様を実装手順とテストに分解 | [obra/superpowers](https://github.com/obra/superpowers) |
 | `x-post-reader` | Xの公開投稿やスレッドを読む | [escape9th/x-post-reader](https://github.com/escape9th/x-post-reader) |
 | `yt-hook-scripter` | YouTube動画の話し出しを考える | [sergebulaev/youtube-skills](https://github.com/sergebulaev/youtube-skills) |
+<!-- END GENERATED SKILLS -->
 
-## Museへの導入履歴
+## 一覧を更新する
 
-### 個別リポジトリから
+編集するのは [skills.json](skills.json) だけです。名前・用途・公開元・取得先を更新したら、次のコマンドでREADMEの一覧を生成して、両方を同じPRに含めてください。
 
-| スキル | 出典 | 導入日 |
-|---|---|---|
-| skill-creator | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/skill-creator) | 2026-12-03 |
-| writing-plans | [obra/superpowers](https://github.com/obra/superpowers/tree/main/skills/writing-plans) | 2026-12-03 |
-| x-post-reader | [escape9th/x-post-reader](https://github.com/escape9th/x-post-reader) | 2026-12-03 |
+    ./install.sh --update-readme
+    ./install.sh --check-readme
 
-### コレクションから
-
-出典は [muse-skill-collection/muse-skills-collection](https://github.com/muse-skill-collection/muse-skills-collection)（Releases v1.0.0 のパック配布）です。導入日はすべて 2026-12-03〜04 です。
-
-| スキル | パック |
-|---|---|
-| agentic-actions-auditor | muse-skills-coding-engineering-testing-security-20261122.zip |
-| ai-video-to-shorts-repurposing-engine | muse-skills-social-media-and-content-20261122.zip |
-| cn-content-matrix | muse-skills-social-media-and-content-20261122.zip |
-| design-review | muse-skills-design-20261122.zip |
-| humanizer | muse-skills-knowledge-and-formats-20261122.zip |
-| ig-hook-extractor | muse-skills-social-media-and-content-20261122.zip |
-| ig-profile | muse-skills-social-media-and-content-20261122.zip |
-| social-creative-builder | muse-skills-social-media-and-content-20261122.zip |
-| songwriting-and-ai-music | muse-skills-art-image-video-audio-20261122.zip |
-| spreadsheet-model-auditor | muse-skills-data-home-developer-productivity-20261122.zip |
-| studio-script | muse-skills-social-media-and-content-20261122.zip |
-| threads-growth | muse-skills-social-media-and-content-20261122.zip |
-| thumbnail-design | muse-skills-social-media-and-content-20261122.zip |
-| tiktok-photo-mode | muse-skills-social-media-and-content-20261122.zip |
-| tiktok-script | muse-skills-social-media-and-content-20261122.zip |
-| viral-reverse-engineering | muse-skills-social-media-and-content-20261122.zip |
-| youtube-scripts | muse-skills-social-media-and-content-20261122.zip |
-| yt-hook-scripter | muse-skills-social-media-and-content-20261122.zip |
-
-## 自作の公開スキル
-
-| スキル | リポジトリ |
-|---|---|
-| local-song-reel | [freddiefujiwara/local-song-reel](https://github.com/freddiefujiwara/local-song-reel) |
+CIは一覧が古いままなら失敗します。チェックと生成にはスキル本体のダウンロードは不要です。
 
 ## ライセンス
 
