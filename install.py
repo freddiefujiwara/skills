@@ -193,9 +193,9 @@ def install_folders(root, destination, replace):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare the same catalog for Muse, ChatGPT Dot, Claude Web, and Claude Code.")
-    parser.add_argument("--target", choices=("muse", "dot", "both", "claude", "claude-code"), default="muse")
-    parser.add_argument("--replace", action="store_true", help="replace local Muse or Claude Code skills, keeping a backup")
+    parser = argparse.ArgumentParser(description="Prepare the same catalog for Muse, ChatGPT Dot, Claude Web, Claude Code, and Gemini CLI.")
+    parser.add_argument("--target", choices=("muse", "dot", "both", "claude", "claude-code", "gemini-cli"), default="muse")
+    parser.add_argument("--replace", action="store_true", help="replace local Muse, Claude Code, or Gemini CLI skills, keeping a backup")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list", action="store_true", help="print common skill names without downloading")
     mode.add_argument("--update-readme", action="store_true", help="regenerate the README catalog table")
@@ -217,7 +217,7 @@ def main():
         print("\n".join(names))
         return
     if args.target in ("dot", "claude") and args.replace:
-        parser.error("--replace only applies to local Muse or Claude Code installations")
+        parser.error("--replace only applies to local Muse, Claude Code, or Gemini CLI installations")
     wants_dot = args.target in ("dot", "both")
     wants_claude = args.target == "claude"
     claude_dir = Path(os.environ.get("CLAUDE_SKILLS_DIR", "claude-skills")).expanduser().absolute()
@@ -241,11 +241,15 @@ def main():
         if wants_claude:
             export_claude(root, claude_dir)
             print(f"Claude Web: {len(names)} individual ZIPs in {claude_dir}")
-        if args.target in ("muse", "both"):
-            destination = Path(os.environ.get("SKILLS_DIR", "~/workspace/custom-skills")).expanduser().absolute()
-            install_folders(root, destination, args.replace)
-        if args.target == "claude-code":
-            destination = Path(os.environ.get("CLAUDE_CODE_SKILLS_DIR", "~/.claude/skills")).expanduser().absolute()
+        local_targets = {
+            "muse": ("SKILLS_DIR", "~/workspace/custom-skills"),
+            "claude-code": ("CLAUDE_CODE_SKILLS_DIR", "~/.claude/skills"),
+            "gemini-cli": ("GEMINI_CLI_SKILLS_DIR", "~/.gemini/skills"),
+        }
+        local = local_targets.get("muse" if args.target == "both" else args.target)
+        if local:
+            env_name, default = local
+            destination = Path(os.environ.get(env_name, default)).expanduser().absolute()
             install_folders(root, destination, args.replace)
 
 

@@ -123,9 +123,17 @@ class InstallCliTest(unittest.TestCase):
         self.assertEqual(list(output.iterdir()), [output / "keep.zip"])
         self.assertEqual((output / "keep.zip").read_bytes(), b"leave unchanged")
 
-    def test_claude_code_installs_to_personal_folder_and_keeps_existing_without_replace(self):
-        home = self.root / "home"
-        dest = home / ".claude" / "skills"
+    def test_local_targets_keep_existing_and_support_override_and_backup(self):
+        for target, folder, variable in (
+            ("claude-code", ".claude", "CLAUDE_CODE_SKILLS_DIR"),
+            ("gemini-cli", ".gemini", "GEMINI_CLI_SKILLS_DIR"),
+        ):
+            with self.subTest(target=target):
+                self.check_local_target(target, folder, variable)
+
+    def check_local_target(self, target, folder, variable):
+        home = self.root / target / "home"
+        dest = home / folder / "skills"
         muse = self.root / "muse"
         claude_web = self.root / "web"
         dot = self.root / "dot.zip"
@@ -141,7 +149,7 @@ class InstallCliTest(unittest.TestCase):
             return root
 
         def run(*flags):
-            with (patch.object(sys, "argv", ["install.py", "--target", "claude-code", *flags]),
+            with (patch.object(sys, "argv", ["install.py", "--target", target, *flags]),
                   patch.dict(os.environ, env, clear=True),
                   patch.object(install, "load_catalog", return_value={"skills": [{"name": "sample"}]}),
                   patch.object(install, "stage", side_effect=staged),
@@ -161,7 +169,7 @@ class InstallCliTest(unittest.TestCase):
         self.assertEqual([p.read_text() for p in backups], ["my edits"])
         self.assertFalse(any(p.exists() for p in (muse, claude_web, dot)))
 
-        override = self.root / "project" / ".claude" / "skills"
-        env["CLAUDE_CODE_SKILLS_DIR"] = str(override)
+        override = self.root / target / "project" / folder / "skills"
+        env[variable] = str(override)
         run()
         self.assertEqual((override / "sample" / "SKILL.md").read_text(), SKILL)

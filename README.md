@@ -39,6 +39,14 @@ ZIPを作らず、共通カタログのスキルを `~/.claude/skills/` に直�
 
 Claude Web用の `--target claude` とは別です。[Claude Code公式手順](https://code.claude.com/docs/en/skills)
 
+## Gemini CLIにローカル導入する場合
+
+    ./install.sh --target gemini-cli
+
+共通カタログのスキルを `~/.gemini/skills/` に直接追加します。ZIPの作成・展開は不要です。同名のファイルやフォルダは既定で残し、`--replace` 指定時だけバックアップしてから当該スキルを置き換えます。プロジェクト用の `.gemini/skills/` など別の配置先は `GEMINI_CLI_SKILLS_DIR` で指定できます。
+
+Gemini CLIを起動し直すか `/skills reload` を実行し、`/skills list` で確認します。ほかの場所に同名がある場合はGemini CLI自身の優先順位が適用されます。[Gemini CLI公式手順](https://geminicli.com/docs/cli/skills/)
+
 ## Gemini Webで利用する場合
 
 登録は1スキルずつです。「カスタマイズ → スキル → 作成 → アップロード」で、展開したスキルフォルダか、`SKILL.md` を含む個別ZIPを選択します。付属ファイルが不要なら `SKILL.md` 単体でも登録できます。17件をまとめたDot用ZIPを一括登録する手順ではありません。[Gemini Web公式手順](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja)
