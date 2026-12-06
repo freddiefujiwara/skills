@@ -124,6 +124,7 @@ These are the skills in the shared list. Installing a skill does not set up any 
 | `threads-growth` | Plan what to post on Threads and how to run the account | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
 | `thumbnail-design` | Try different thumbnail layouts and text | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
 | `tiktok-photo-mode` | Plan TikTok posts with several photos | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
+| `topic-chats` | Split work with an AI assistant into one chat per topic | [freddiefujiwara/topic-chats](https://github.com/freddiefujiwara/topic-chats) |
 | `viral-reverse-engineering` | Study popular posts to see why people reacted | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
 | `writing-plans` | Turn a specification into steps for coding and testing | [obra/superpowers](https://github.com/obra/superpowers) |
 | `x-post-reader` | Read public posts and threads on X | [escape9th/x-post-reader](https://github.com/escape9th/x-post-reader) |
