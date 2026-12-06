@@ -45,10 +45,11 @@ class InstallCliTest(unittest.TestCase):
         self.assertEqual(invoke("--check-readme").returncode, 0)
 
     def test_each_target_writes_only_its_requested_output(self):
-        for target in ("muse", "dot", "both"):
+        for target in ("muse", "dot", "both", "claude"):
             with self.subTest(target=target):
                 muse = self.root / target / "muse"
                 dot = self.root / target / "dot.zip"
+                claude = self.root / target / "claude"
 
                 def staged(work, _catalog):
                     root = work / "skills"
@@ -59,14 +60,20 @@ class InstallCliTest(unittest.TestCase):
 
                 info = {"skills": [{"name": "sample"}]}
                 with (patch.object(sys, "argv", ["install.py", "--target", target]),
-                      patch.dict(os.environ, {"SKILLS_DIR": str(muse), "DOT_SKILLS_ZIP": str(dot)}),
+                      patch.dict(os.environ, {"SKILLS_DIR": str(muse), "DOT_SKILLS_ZIP": str(dot), "CLAUDE_SKILLS_DIR": str(claude)}),
                       patch.object(install, "load_catalog", return_value=info),
                       patch.object(install, "stage", side_effect=staged) as stage,
                       redirect_stdout(io.StringIO())):
                     install.main()
                     stage.assert_called_once()
-                self.assertEqual((muse / "sample" / "SKILL.md").exists(), target != "dot")
-                self.assertEqual(dot.exists(), target != "muse")
+                self.assertEqual((muse / "sample" / "SKILL.md").exists(), target in ("muse", "both"))
+                self.assertEqual(dot.exists(), target in ("dot", "both"))
+                self.assertEqual(claude.exists(), target == "claude")
+                if claude.exists():
+                    self.assertEqual(sorted(p.name for p in claude.iterdir()), ["sample.zip"])
+                    with ZipFile(claude / "sample.zip") as archive:
+                        self.assertEqual(archive.namelist(), ["sample/SKILL.md"])
+                        self.assertEqual(archive.read("sample/SKILL.md").decode(), SKILL)
                 if dot.exists():
                     with ZipFile(dot) as archive:
                         self.assertEqual(archive.namelist(), ["sample/SKILL.md"])
@@ -83,3 +90,35 @@ class InstallCliTest(unittest.TestCase):
         stage.assert_not_called()
         self.assertEqual(dot.read_bytes(), b"leave unchanged")
         self.assertFalse((self.root / "muse").exists())
+
+    def test_claude_zip_keeps_one_folder_with_its_resources(self):
+        staged = self.root / "staged"
+        for name in ("first", "second"):
+            folder = staged / name
+            (folder / "references").mkdir(parents=True)
+            (folder / "SKILL.md").write_text(SKILL, encoding="utf-8")
+            (folder / "references" / "example.md").write_text(name, encoding="utf-8")
+            (folder / "LICENSE").write_text("fixture", encoding="utf-8")
+        output = self.root / "export"
+        install.export_claude(staged, output)
+        self.assertEqual(sorted(p.name for p in output.iterdir()), ["first.zip", "second.zip"])
+        for name in ("first", "second"):
+            with ZipFile(output / f"{name}.zip") as archive:
+                self.assertEqual(set(archive.namelist()), {
+                    f"{name}/SKILL.md", f"{name}/LICENSE", f"{name}/references/example.md",
+                })
+                self.assertEqual(archive.read(f"{name}/references/example.md").decode(), name)
+
+    def test_existing_claude_directory_refuses_before_acquiring_anything(self):
+        output = self.root / "claude"
+        output.mkdir()
+        (output / "keep.zip").write_bytes(b"leave unchanged")
+        with (patch.object(sys, "argv", ["install.py", "--target", "claude"]),
+              patch.dict(os.environ, {"CLAUDE_SKILLS_DIR": str(output)}),
+              patch.object(install, "stage") as stage, redirect_stderr(io.StringIO()),
+              self.assertRaises(SystemExit) as exit_status):
+            install.main()
+        self.assertEqual(exit_status.exception.code, 2)
+        stage.assert_not_called()
+        self.assertEqual(list(output.iterdir()), [output / "keep.zip"])
+        self.assertEqual((output / "keep.zip").read_bytes(), b"leave unchanged")

@@ -131,6 +131,36 @@ def export_dot(root, output, yaml, descriptions=None):
         os.link(pending, output)
 
 
+def export_claude(root, destination):
+    skills = sorted(root.iterdir())
+    if not skills or any(not (skill / "SKILL.md").is_file() for skill in skills):
+        raise ValueError("Each Claude export must contain SKILL.md")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".claude-export-", dir=destination.parent) as td:
+        pending = []
+        for skill in skills:
+            path = Path(td) / f"{skill.name}.zip"
+            with ZipFile(path, "x", compression=ZIP_DEFLATED) as archive:
+                for item in sorted(skill.rglob("*")):
+                    if item.is_file():
+                        archive.write(item, item.relative_to(root).as_posix())
+            pending.append(path)
+        # Reserve a new directory exclusively so an existing export is never replaced.
+        destination.mkdir()
+        completed = []
+        try:
+            for path in pending:
+                target = destination / path.name
+                os.link(path, target)
+                completed.append(target)
+        except OSError:
+            for target in completed:
+                target.unlink()
+            if not any(destination.iterdir()):
+                destination.rmdir()
+            raise
+
+
 def install_muse(root, destination, replace):
     destination.mkdir(parents=True, exist_ok=True)
     backups = None
@@ -163,8 +193,8 @@ def install_muse(root, destination, replace):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare the same catalog for Muse and ChatGPT Dot.")
-    parser.add_argument("--target", choices=("muse", "dot", "both"), default="muse")
+    parser = argparse.ArgumentParser(description="Prepare the same catalog for Muse, ChatGPT Dot, and Claude Web.")
+    parser.add_argument("--target", choices=("muse", "dot", "both", "claude"), default="muse")
     parser.add_argument("--replace", action="store_true", help="replace Muse skills, keeping a backup")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list", action="store_true", help="print common skill names without downloading")
@@ -186,9 +216,13 @@ def main():
     if args.list:
         print("\n".join(names))
         return
-    if args.target == "dot" and args.replace:
+    if args.target in ("dot", "claude") and args.replace:
         parser.error("--replace only applies to Muse")
-    wants_dot = args.target != "muse"
+    wants_dot = args.target in ("dot", "both")
+    wants_claude = args.target == "claude"
+    claude_dir = Path(os.environ.get("CLAUDE_SKILLS_DIR", "claude-skills")).expanduser().absolute()
+    if wants_claude and (claude_dir.exists() or claude_dir.is_symlink()):
+        parser.error("Claude ZIP directory already exists. Choose a new CLAUDE_SKILLS_DIR path.")
     output = Path(os.environ.get("DOT_SKILLS_ZIP", "dot-skills.zip")).expanduser().absolute()
     if wants_dot:
         if output.exists() or output.is_symlink():
@@ -204,7 +238,10 @@ def main():
         if wants_dot:
             export_dot(root, output, yaml, {skill["name"]: skill.get("dot_description") for skill in skills})
             print(f"Dot import ZIP: {output}")
-        if args.target != "dot":
+        if wants_claude:
+            export_claude(root, claude_dir)
+            print(f"Claude Web: {len(names)} individual ZIPs in {claude_dir}")
+        if args.target in ("muse", "both"):
             destination = Path(os.environ.get("SKILLS_DIR", "~/workspace/custom-skills")).expanduser().absolute()
             install_muse(root, destination, args.replace)
 
