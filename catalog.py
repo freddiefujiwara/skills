@@ -57,7 +57,7 @@ def render_readme(text, skills):
     if END not in rest:
         raise ValueError("README markers are out of order")
     _, suffix = rest.split(END)
-    rows = ["| スキル | 用途 | 公開元 |", "|---|---|---|"]
+    rows = ["| Skill | What it does | Source |", "|---|---|---|"]
     for skill in skills:
         url = skill["upstream"]
         rows.append(f'| `{skill["name"]}` | {skill["summary"]} | [{url.removeprefix("https://github.com/")}]({url}) |')

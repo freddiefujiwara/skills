@@ -25,7 +25,7 @@
   "skills": [
     {
       "name": "cn-content-matrix",
-      "summary": "中国語圏のSNS向けに投稿案を媒体ごとに展開",
+      "summary": "Adapt post ideas for Chinese-language social media",
       "upstream": "https://github.com/LeoYeAI/openclaw-master-skills",
       "source": {
         "pack": "social-media-and-content",
@@ -34,7 +34,7 @@
     },
     {
       "name": "design-review",
-      "summary": "Web画面の見た目とレイアウトをレビュー",
+      "summary": "Review how a web page looks and how its parts are laid out",
       "upstream": "https://github.com/jezweb/claude-skills",
       "source": {
         "pack": "design",
@@ -43,7 +43,7 @@
     },
     {
       "name": "humanizer",
-      "summary": "文章の不自然な言い回しを整える",
+      "summary": "Make awkward writing sound more natural",
       "upstream": "https://github.com/blader/humanizer",
       "source": {
         "pack": "knowledge-and-formats",
@@ -52,7 +52,7 @@
     },
     {
       "name": "ig-hook-extractor",
-      "summary": "Instagram投稿の冒頭の型を分析",
+      "summary": "Find patterns in how Instagram posts start",
       "upstream": "https://github.com/sergebulaev/instagram-skills",
       "source": {
         "pack": "social-media-and-content",
@@ -61,7 +61,7 @@
     },
     {
       "name": "ig-profile",
-      "summary": "Instagramプロフィールを見直す",
+      "summary": "Review an Instagram profile",
       "upstream": "https://github.com/Jakeschincariol/instagram-agent-skill",
       "source": {
         "pack": "social-media-and-content",
@@ -70,7 +70,7 @@
     },
     {
       "name": "local-song-reel",
-      "summary": "散歩動画からオリジナル曲と歌詞テロップ付きリールを作る",
+      "summary": "Turn walking videos into Reels with an original song and lyrics on screen",
       "upstream": "https://github.com/freddiefujiwara/local-song-reel",
       "source": {
         "revision": "freddiefujiwara/local-song-reel/1ed433bd34542ea7f5576175c5c9c9c189f0a832",
@@ -82,7 +82,7 @@
     },
     {
       "name": "social-creative-builder",
-      "summary": "SNSごとに投稿文やカルーセル案を作る",
+      "summary": "Draft posts and multi-image ideas for each social platform",
       "upstream": "https://github.com/melanyss/seo-geo-claude-skills",
       "source": {
         "pack": "social-media-and-content",
@@ -91,7 +91,7 @@
     },
     {
       "name": "songwriting-and-ai-music",
-      "summary": "歌詞や音楽生成用のスタイル指定を作る",
+      "summary": "Write lyrics and describe the style of music to make",
       "upstream": "https://github.com/NousResearch/hermes-agent",
       "source": {
         "pack": "art-image-video-audio",
@@ -100,7 +100,7 @@
     },
     {
       "name": "spreadsheet-model-auditor",
-      "summary": "表計算の数式・参照・集計を点検",
+      "summary": "Check spreadsheet formulas, references, and totals",
       "upstream": "https://github.com/OneWave-AI/claude-skills",
       "source": {
         "pack": "data-home-developer-productivity",
@@ -109,7 +109,7 @@
     },
     {
       "name": "studio-script",
-      "summary": "短尺動画の台本や冒頭案を作る",
+      "summary": "Write short video scripts and opening lines",
       "upstream": "https://github.com/Melvynx/video-agent-skills",
       "source": {
         "pack": "social-media-and-content",
@@ -119,7 +119,7 @@
     },
     {
       "name": "threads-growth",
-      "summary": "Threadsの投稿や運用方針を考える",
+      "summary": "Plan what to post on Threads and how to run the account",
       "upstream": "https://github.com/social-media-skills/skills",
       "source": {
         "pack": "social-media-and-content",
@@ -128,7 +128,7 @@
     },
     {
       "name": "thumbnail-design",
-      "summary": "サムネイルの構図・文言・比較案を作る",
+      "summary": "Try different thumbnail layouts and text",
       "upstream": "https://github.com/social-media-skills/skills",
       "source": {
         "pack": "social-media-and-content",
@@ -137,7 +137,7 @@
     },
     {
       "name": "tiktok-photo-mode",
-      "summary": "TikTokの複数画像投稿を構成",
+      "summary": "Plan TikTok posts with several photos",
       "upstream": "https://github.com/social-media-skills/skills",
       "source": {
         "pack": "social-media-and-content",
@@ -146,7 +146,7 @@
     },
     {
       "name": "viral-reverse-engineering",
-      "summary": "反応の大きい投稿を分解し、要因を分析",
+      "summary": "Study popular posts to see why people reacted",
       "upstream": "https://github.com/social-media-skills/skills",
       "source": {
         "pack": "social-media-and-content",
@@ -155,7 +155,7 @@
     },
     {
       "name": "writing-plans",
-      "summary": "仕様を実装手順とテストに分解",
+      "summary": "Turn a specification into steps for coding and testing",
       "upstream": "https://github.com/obra/superpowers",
       "source": {
         "revision": "obra/superpowers/22f0b463e7a5e579904dd6211a520321035526f7",
@@ -167,7 +167,7 @@
     },
     {
       "name": "x-post-reader",
-      "summary": "Xの公開投稿やスレッドを読む",
+      "summary": "Read public posts and threads on X",
       "upstream": "https://github.com/escape9th/x-post-reader",
       "source": {
         "revision": "escape9th/x-post-reader/ff67d14ada6bc906640520a9d5de93a2c8cc18d8",
@@ -180,7 +180,7 @@
     },
     {
       "name": "yt-hook-scripter",
-      "summary": "YouTube動画の話し出しを考える",
+      "summary": "Write opening lines for YouTube videos",
       "upstream": "https://github.com/sergebulaev/youtube-skills",
       "source": {
         "pack": "social-media-and-content",

@@ -11,6 +11,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import install
+from catalog import START
 
 
 SKILL = "---\nname: sample\ndescription: Test fixture\n---\n\n# Sample\n"
@@ -28,7 +29,9 @@ class InstallCliTest(unittest.TestCase):
             shutil.copy2(SOURCE_ROOT / name, self.root / name)
         readme = self.root / "README.md"
         correct = readme.read_text(encoding="utf-8")
-        stale = correct.replace("| スキル | 用途 | 公開元 |", "| stale | 用途 | 公開元 |", 1)
+        prefix, generated = correct.split(START + "\n", 1)
+        _, rows = generated.split("\n", 1)
+        stale = prefix + START + "\n| stale | stale | stale |\n" + rows
         self.assertNotEqual(stale, correct)
         readme.write_text(stale, encoding="utf-8")
 
