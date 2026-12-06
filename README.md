@@ -23,8 +23,15 @@ dotfiles と同じ考え方で管理しています。このリポジトリ自�
 
 ## Claudeで利用する場合
 
-Dot用ZIPを展開すると、各スキルのフォルダに SKILL.md と関連ファイルが入っています。ClaudeのWeb版ではフォルダを1件ずつZIPにし、Customize → Skillsで取り込みます。[公式手順](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-Claude Codeではスキルフォルダを ~/.claude/skills/ に置きます。[公式手順](https://code.claude.com/docs/en/skills)
+    ./install.sh --target claude
+
+共通カタログから `claude-skills/` に **1スキル1ZIP** を生成します。たとえば `local-song-reel.zip` の中には `local-song-reel/SKILL.md` とその付属ファイルが入ります。Claude Webの Customize → Skills → ＋ → Create skill → Upload a skill で、必要なZIPを1件ずつ取り込みます。このコマンドはZIPの準備だけで、自動アップロードはしません。[Claude Web公式手順](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+出力先は `CLAUDE_SKILLS_DIR` で変更できます。既存ディレクトリは上書きしません。個別ZIPの生成にはPyYAMLは不要で、`--target both` は従来どおりMuseとDotのみです。Claude Codeでローカルに導入する場合は、各ZIPを展開してスキルフォルダを `~/.claude/skills/` に置きます。[Claude Code公式手順](https://code.claude.com/docs/en/skills)
+
+## Gemini Webで利用する場合
+
+登録は1スキルずつです。「カスタマイズ → スキル → 作成 → アップロード」で、展開したスキルフォルダか、`SKILL.md` を含む個別ZIPを選択します。付属ファイルが不要なら `SKILL.md` 単体でも登録できます。17件をまとめたDot用ZIPを一括登録する手順ではありません。[Gemini Web公式手順](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja)
 
 ## Dotで利用できる公開スキル
 
