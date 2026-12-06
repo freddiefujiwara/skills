@@ -122,3 +122,46 @@ class InstallCliTest(unittest.TestCase):
         stage.assert_not_called()
         self.assertEqual(list(output.iterdir()), [output / "keep.zip"])
         self.assertEqual((output / "keep.zip").read_bytes(), b"leave unchanged")
+
+    def test_claude_code_installs_to_personal_folder_and_keeps_existing_without_replace(self):
+        home = self.root / "home"
+        dest = home / ".claude" / "skills"
+        muse = self.root / "muse"
+        claude_web = self.root / "web"
+        dot = self.root / "dot.zip"
+        env = {"HOME": str(home), "SKILLS_DIR": str(muse), "CLAUDE_SKILLS_DIR": str(claude_web),
+               "DOT_SKILLS_ZIP": str(dot)}
+
+        def staged(work, _catalog):
+            root = work / "staged"
+            skill = root / "sample"
+            (skill / "references").mkdir(parents=True)
+            (skill / "SKILL.md").write_text(SKILL, encoding="utf-8")
+            (skill / "references" / "example.md").write_text("new", encoding="utf-8")
+            return root
+
+        def run(*flags):
+            with (patch.object(sys, "argv", ["install.py", "--target", "claude-code", *flags]),
+                  patch.dict(os.environ, env, clear=True),
+                  patch.object(install, "load_catalog", return_value={"skills": [{"name": "sample"}]}),
+                  patch.object(install, "stage", side_effect=staged),
+                  redirect_stdout(io.StringIO())):
+                install.main()
+
+        run()
+        self.assertEqual((dest / "sample" / "references" / "example.md").read_text(), "new")
+        current = dest / "sample" / "SKILL.md"
+        self.assertEqual(current.read_text(), SKILL)
+        current.write_text("my edits", encoding="utf-8")
+        run()
+        self.assertEqual(current.read_text(), "my edits")
+        run("--replace")
+        self.assertEqual(current.read_text(), SKILL)
+        backups = list(dest.parent.glob("skills-backup-*/sample/SKILL.md"))
+        self.assertEqual([p.read_text() for p in backups], ["my edits"])
+        self.assertFalse(any(p.exists() for p in (muse, claude_web, dot)))
+
+        override = self.root / "project" / ".claude" / "skills"
+        env["CLAUDE_CODE_SKILLS_DIR"] = str(override)
+        run()
+        self.assertEqual((override / "sample" / "SKILL.md").read_text(), SKILL)

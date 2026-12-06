@@ -161,7 +161,7 @@ def export_claude(root, destination):
             raise
 
 
-def install_muse(root, destination, replace):
+def install_folders(root, destination, replace):
     destination.mkdir(parents=True, exist_ok=True)
     backups = None
     for source in sorted(root.iterdir()):
@@ -178,7 +178,7 @@ def install_muse(root, destination, replace):
             if target.exists():
                 if backups is None:
                     now = datetime.now().strftime("%Y%m%d-%H%M%S")
-                    # Keep backups outside Muse's active skill directory.
+                    # Keep backups outside the active skill directory.
                     backups = Path(tempfile.mkdtemp(prefix=f"{destination.name}-backup-{now}-", dir=destination.parent))
                     print(f"backup: {backups}")
                 target.rename(backups / source.name)
@@ -193,9 +193,9 @@ def install_muse(root, destination, replace):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare the same catalog for Muse, ChatGPT Dot, and Claude Web.")
-    parser.add_argument("--target", choices=("muse", "dot", "both", "claude"), default="muse")
-    parser.add_argument("--replace", action="store_true", help="replace Muse skills, keeping a backup")
+    parser = argparse.ArgumentParser(description="Prepare the same catalog for Muse, ChatGPT Dot, Claude Web, and Claude Code.")
+    parser.add_argument("--target", choices=("muse", "dot", "both", "claude", "claude-code"), default="muse")
+    parser.add_argument("--replace", action="store_true", help="replace local Muse or Claude Code skills, keeping a backup")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list", action="store_true", help="print common skill names without downloading")
     mode.add_argument("--update-readme", action="store_true", help="regenerate the README catalog table")
@@ -217,7 +217,7 @@ def main():
         print("\n".join(names))
         return
     if args.target in ("dot", "claude") and args.replace:
-        parser.error("--replace only applies to Muse")
+        parser.error("--replace only applies to local Muse or Claude Code installations")
     wants_dot = args.target in ("dot", "both")
     wants_claude = args.target == "claude"
     claude_dir = Path(os.environ.get("CLAUDE_SKILLS_DIR", "claude-skills")).expanduser().absolute()
@@ -243,7 +243,10 @@ def main():
             print(f"Claude Web: {len(names)} individual ZIPs in {claude_dir}")
         if args.target in ("muse", "both"):
             destination = Path(os.environ.get("SKILLS_DIR", "~/workspace/custom-skills")).expanduser().absolute()
-            install_muse(root, destination, args.replace)
+            install_folders(root, destination, args.replace)
+        if args.target == "claude-code":
+            destination = Path(os.environ.get("CLAUDE_CODE_SKILLS_DIR", "~/.claude/skills")).expanduser().absolute()
+            install_folders(root, destination, args.replace)
 
 
 if __name__ == "__main__":

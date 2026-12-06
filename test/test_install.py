@@ -95,9 +95,9 @@ class InstallerTest(unittest.TestCase):
         old = destination / "sample"
         old.mkdir(parents=True)
         (old / "SKILL.md").write_text("existing")
-        install.install_muse(self.root, destination, False)
+        install.install_folders(self.root, destination, False)
         self.assertEqual((old / "SKILL.md").read_text(), "existing")
-        install.install_muse(self.root, destination, True)
+        install.install_folders(self.root, destination, True)
         self.assertEqual((old / "SKILL.md").read_text(), SKILL)
         backups = list(self.work.glob("muse-backup-*/sample/SKILL.md"))
         self.assertEqual([p.read_text() for p in backups], ["existing"])

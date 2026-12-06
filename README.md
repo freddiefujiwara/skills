@@ -27,7 +27,17 @@ dotfiles と同じ考え方で管理しています。このリポジトリ自�
 
 共通カタログから `claude-skills/` に **1スキル1ZIP** を生成します。たとえば `local-song-reel.zip` の中には `local-song-reel/SKILL.md` とその付属ファイルが入ります。Claude Webの Customize → Skills → ＋ → Create skill → Upload a skill で、必要なZIPを1件ずつ取り込みます。このコマンドはZIPの準備だけで、自動アップロードはしません。[Claude Web公式手順](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
-出力先は `CLAUDE_SKILLS_DIR` で変更できます。既存ディレクトリは上書きしません。個別ZIPの生成にはPyYAMLは不要で、`--target both` は従来どおりMuseとDotのみです。Claude Codeでローカルに導入する場合は、各ZIPを展開してスキルフォルダを `~/.claude/skills/` に置きます。[Claude Code公式手順](https://code.claude.com/docs/en/skills)
+出力先は `CLAUDE_SKILLS_DIR` で変更できます。既存ディレクトリは上書きしません。個別ZIPの生成にはPyYAMLは不要で、`--target both` は従来どおりMuseとDotのみです。
+
+## Claude Codeにローカル導入する場合
+
+    ./install.sh --target claude-code
+
+ZIPを作らず、共通カタログのスキルを `~/.claude/skills/` に直接追加します。同名のスキルは既定で残し、`--replace` を付けた場合だけ、導入先ディレクトリの外にバックアップしてから入れ直します。プロジェクト専用にする場合は、対象プロジェクトのパスを指定します。
+
+    CLAUDE_CODE_SKILLS_DIR=/path/to/project/.claude/skills ./install.sh --target claude-code
+
+Claude Web用の `--target claude` とは別です。[Claude Code公式手順](https://code.claude.com/docs/en/skills)
 
 ## Gemini Webで利用する場合
 
