@@ -145,6 +145,18 @@
       }
     },
     {
+      "name": "topic-chats",
+      "summary": "Split work with an AI assistant into one chat per topic",
+      "upstream": "https://github.com/freddiefujiwara/topic-chats",
+      "source": {
+        "revision": "freddiefujiwara/topic-chats/0714f86e028bd8171b71f7f6b08839ae9b9e568e",
+        "files": {
+          "SKILL.md": "SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
       "name": "viral-reverse-engineering",
       "summary": "Study popular posts to see why people reacted",
       "upstream": "https://github.com/social-media-skills/skills",
