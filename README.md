@@ -102,7 +102,7 @@ In Gemini, open **Customize**, then **Skills**. Choose **Create**, then **Upload
 - Choose an unpacked skill folder or one ZIP with that skill's `SKILL.md`.
 - If the skill has no other files, you can upload `SKILL.md` by itself.
 
-Do not use the Dot ZIP, which contains all 17 skills. See the [Gemini Web guide](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja).
+Do not use the Dot ZIP, which contains all 19 skills. See the [Gemini Web guide](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja).
 
 ## Public skills
 
@@ -126,6 +126,7 @@ These are the skills in the shared list. Installing a skill does not set up any 
 | `tiktok-photo-mode` | Plan TikTok posts with several photos | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
 | `topic-chats` | Split work with an AI assistant into one chat per topic | [freddiefujiwara/topic-chats](https://github.com/freddiefujiwara/topic-chats) |
 | `viral-reverse-engineering` | Study popular posts to see why people reacted | [social-media-skills/skills](https://github.com/social-media-skills/skills) |
+| `voice2text-minutes` | Turn voice recordings in a folder into plain-text minutes | [freddiefujiwara/voice2text-minutes](https://github.com/freddiefujiwara/voice2text-minutes) |
 | `writing-plans` | Turn a specification into steps for coding and testing | [obra/superpowers](https://github.com/obra/superpowers) |
 | `x-post-reader` | Read public posts and threads on X | [escape9th/x-post-reader](https://github.com/escape9th/x-post-reader) |
 | `yt-hook-scripter` | Write opening lines for YouTube videos | [sergebulaev/youtube-skills](https://github.com/sergebulaev/youtube-skills) |

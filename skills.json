@@ -166,6 +166,18 @@
       }
     },
     {
+      "name": "voice2text-minutes",
+      "summary": "Turn voice recordings in a folder into plain-text minutes",
+      "upstream": "https://github.com/freddiefujiwara/voice2text-minutes",
+      "source": {
+        "revision": "freddiefujiwara/voice2text-minutes/b54a2052e3416c0b1cb2509cac03e59778579a50",
+        "files": {
+          "SKILL.md": "SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
       "name": "writing-plans",
       "summary": "Turn a specification into steps for coding and testing",
       "upstream": "https://github.com/obra/superpowers",
