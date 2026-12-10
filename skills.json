@@ -42,6 +42,18 @@
       }
     },
     {
+      "name": "gourmet-reel",
+      "summary": "Make short videos about restaurants, with on-screen text only",
+      "upstream": "https://github.com/freddiefujiwara/gourmet-reel-skill",
+      "source": {
+        "revision": "freddiefujiwara/gourmet-reel-skill/c2d0b341c29e261b4ea8e7ccfeb7d73979e1d630",
+        "files": {
+          "SKILL.md": "SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
       "name": "humanizer",
       "summary": "Make awkward writing sound more natural",
       "upstream": "https://github.com/blader/humanizer",
