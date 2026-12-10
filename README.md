@@ -102,7 +102,7 @@ In Gemini, open **Customize**, then **Skills**. Choose **Create**, then **Upload
 - Choose an unpacked skill folder or one ZIP with that skill's `SKILL.md`.
 - If the skill has no other files, you can upload `SKILL.md` by itself.
 
-Do not use the Dot ZIP, which contains all 19 skills. See the [Gemini Web guide](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja).
+Do not use the Dot ZIP, which contains all 20 skills. See the [Gemini Web guide](https://support.google.com/gemini/answer/17094296?co=GENIE.Platform%3DDesktop&hl=ja).
 
 ## Public skills
 
@@ -113,6 +113,7 @@ These are the skills in the shared list. Installing a skill does not set up any 
 |---|---|---|
 | `cn-content-matrix` | Adapt post ideas for Chinese-language social media | [LeoYeAI/openclaw-master-skills](https://github.com/LeoYeAI/openclaw-master-skills) |
 | `design-review` | Review how a web page looks and how its parts are laid out | [jezweb/claude-skills](https://github.com/jezweb/claude-skills) |
+| `gourmet-reel` | Make short videos about restaurants, with on-screen text only | [freddiefujiwara/gourmet-reel-skill](https://github.com/freddiefujiwara/gourmet-reel-skill) |
 | `humanizer` | Make awkward writing sound more natural | [blader/humanizer](https://github.com/blader/humanizer) |
 | `ig-hook-extractor` | Find patterns in how Instagram posts start | [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills) |
 | `ig-profile` | Review an Instagram profile | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) |
