@@ -42,6 +42,18 @@
       }
     },
     {
+      "name": "find-skills",
+      "summary": "Find and install agent skills from the open skills ecosystem",
+      "upstream": "https://github.com/vercel-labs/skills",
+      "source": {
+        "revision": "vercel-labs/skills/aa68c188ed117887708f51c7cc051a837e2f955f",
+        "files": {
+          "SKILL.md": "skills/find-skills/SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
       "name": "gourmet-reel",
       "summary": "Make short videos about restaurants, with on-screen text only",
       "upstream": "https://github.com/freddiefujiwara/gourmet-reel-skill",
@@ -88,6 +100,31 @@
         "revision": "freddiefujiwara/local-song-reel/1ed433bd34542ea7f5576175c5c9c9c189f0a832",
         "files": {
           "SKILL.md": "SKILL.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
+      "name": "memory-curator",
+      "summary": "Organize an AI assistant's long-term memory, deleting only with approval",
+      "upstream": "https://github.com/Rick-newbit/memory-curator",
+      "source": {
+        "revision": "Rick-newbit/memory-curator/067267236d187e28af2c4a29425a14fa2b967624",
+        "files": {
+          "SKILL.md": "SKILL.ja.md",
+          "LICENSE": "LICENSE"
+        }
+      }
+    },
+    {
+      "name": "muse-active-learning",
+      "summary": "When stuck, search for existing solutions and learn before lowering the bar",
+      "upstream": "https://github.com/shuo4476-ship-it/muse-active-learning",
+      "source": {
+        "revision": "shuo4476-ship-it/muse-active-learning/368da72afaf21b1b34bb2b603318d2a4eac06626",
+        "files": {
+          "SKILL.md": "skills/muse-active-learning/SKILL.md",
+          "templates/AGENTS-snippet.md": "skills/muse-active-learning/templates/AGENTS-snippet.md",
           "LICENSE": "LICENSE"
         }
       }

@@ -113,11 +113,14 @@ These are the skills in the shared list. Installing a skill does not set up any 
 |---|---|---|
 | `cn-content-matrix` | Adapt post ideas for Chinese-language social media | [LeoYeAI/openclaw-master-skills](https://github.com/LeoYeAI/openclaw-master-skills) |
 | `design-review` | Review how a web page looks and how its parts are laid out | [jezweb/claude-skills](https://github.com/jezweb/claude-skills) |
+| `find-skills` | Find and install agent skills from the open skills ecosystem | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 | `gourmet-reel` | Make short videos about restaurants, with on-screen text only | [freddiefujiwara/gourmet-reel-skill](https://github.com/freddiefujiwara/gourmet-reel-skill) |
 | `humanizer` | Make awkward writing sound more natural | [blader/humanizer](https://github.com/blader/humanizer) |
 | `ig-hook-extractor` | Find patterns in how Instagram posts start | [sergebulaev/instagram-skills](https://github.com/sergebulaev/instagram-skills) |
 | `ig-profile` | Review an Instagram profile | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) |
 | `local-song-reel` | Turn walking videos into Reels with an original song and lyrics on screen | [freddiefujiwara/local-song-reel](https://github.com/freddiefujiwara/local-song-reel) |
+| `memory-curator` | Organize an AI assistant's long-term memory, deleting only with approval | [Rick-newbit/memory-curator](https://github.com/Rick-newbit/memory-curator) |
+| `muse-active-learning` | When stuck, search for existing solutions and learn before lowering the bar | [shuo4476-ship-it/muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning) |
 | `social-creative-builder` | Draft posts and multi-image ideas for each social platform | [melanyss/seo-geo-claude-skills](https://github.com/melanyss/seo-geo-claude-skills) |
 | `songwriting-and-ai-music` | Write lyrics and describe the style of music to make | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) |
 | `spreadsheet-model-auditor` | Check spreadsheet formulas, references, and totals | [OneWave-AI/claude-skills](https://github.com/OneWave-AI/claude-skills) |
